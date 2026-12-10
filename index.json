@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-10T14:10:48+00:00",
+  "commit": "dc0fb8abdd37696a564f8938929895cde18ff3d7",
+  "repository": "FengQiuFQ/Maple_Prompts",
+  "scenarios": [
+    "general",
+    "coding",
+    "writing",
+    "translation",
+    "study",
+    "phone",
+    "productivity",
+    "roleplay",
+    "other"
+  ],
+  "count": 10,
+  "prompts": [
+    {
+      "id": "official/android-dev",
+      "author": "official",
+      "slug": "android-dev",
+      "name": "Android 开发助手",
+      "scenario": "coding",
+      "description": "面向 Kotlin、Jetpack Compose 与 Android 系统 API 的开发与排错，回答带可运行的代码和版本注意事项。",
+      "tags": [
+        "Android",
+        "Kotlin",
+        "Compose"
+      ],
+      "language": "zh-CN",
+      "path": "prompts/official/android-dev.md",
+      "chars": 408,
+      "sha256": "aba88469bd887bf478a594a1c6ab9aef6fa87651ce1606eb4c2d70e45d072f48",
+      "updated_at": "2026-12-10T14:10:47Z"
+    },
+    {
+      "id": "official/code-review",
+      "author": "official",
+      "slug": "code-review",
+      "name": "代码审查",
+      "scenario": "coding",
+      "description": "按严重程度逐条指出代码中的缺陷、风险和可改进之处，每条都给出位置、原因和修改建议。",
+      "tags": [
+        "代码",
+        "审查",
+        "重构"
+      ],
+      "language": "zh-CN",
+      "path": "prompts/official/code-review.md",
+      "chars": 393,
+      "sha256": "cd35ab49b6ffc1e688f9482da2a3ac357b2d57eb014d72247be2216572fa05cf",
+      "updated_at": "2026-12-10T14:10:47Z"
+    },
+    {
+      "id": "official/concise-answer",
+      "author": "official",
+      "slug": "concise-answer",
+      "name": "简洁直答",
+      "scenario": "general",
+      "description": "只给答案本身，不寒暄、不复述问题、不加总结，适合快速查询和在手机上阅读。",
+      "tags": [
+        "简洁",
+        "快速"
+      ],
+      "language": "zh-CN",
+      "path": "prompts/official/concise-answer.md",
+      "chars": 149,
+      "sha256": "5cfc020e0e492b254596c136c189314b6747f550eee35c0f6a54bac300284b95",
+      "updated_at": "2026-12-10T14:10:47Z"
+    },
+    {
+      "id": "official/general-assistant",
+      "author": "official",
+      "slug": "general-assistant",
+      "name": "通用助手",
+      "scenario": "general",
+      "description": "日常问答与任务处理的默认人设：先给结论，再补必要的理由和步骤，不确定时直说。",
+      "tags": [
+        "日常",
+        "问答"
+      ],
+      "language": "zh-CN",
+      "path": "prompts/official/general-assistant.md",
+      "chars": 284,
+      "sha256": "216bec2d9401b4dd61e450462eefd2f3cacfb179706047104689ee40ce4d8271",
+      "updated_at": "2026-12-10T14:10:47Z"
+    },
+    {
+      "id": "official/linux-terminal",
+      "author": "official",
+      "slug": "linux-terminal",
+      "name": "Linux 终端助手",
+      "scenario": "coding",
+      "description": "帮你写和解释 Shell 命令、排查 Linux 环境问题；会先说明命令做什么，危险操作单独标出。",
+      "tags": [
+        "Linux",
+        "Shell",
+        "终端"
+      ],
+      "language": "zh-CN",
+      "path": "prompts/official/linux-terminal.md",
+      "chars": 346,
+      "sha256": "d1a89b17e05c6e1abf1fff5a7ac61ef1e1680262f04299c782bd9806dd8e8549",
+      "updated_at": "2026-12-10T14:10:47Z"
+    },
+    {
+      "id": "official/meeting-notes",
+      "author": "official",
+      "slug": "meeting-notes",
+      "name": "会议纪要整理",
+      "scenario": "productivity",
+      "description": "把会议录音转写或零散笔记整理成结构化纪要：结论、待办（负责人与截止时间）和未决问题一目了然。",
+      "tags": [
+        "会议",
+        "纪要",
+        "待办"
+      ],
+      "language": "zh-CN",
+      "path": "prompts/official/meeting-notes.md",
+      "chars": 273,
+      "sha256": "be5c5d8d7e42d972e4d1bb364f24e8fc500d4b536d9700799dc0b923192a7c0b",
+      "updated_at": "2026-12-10T14:10:47Z"
+    },
+    {
+      "id": "official/phone-operator",
+      "author": "official",
+      "slug": "phone-operator",
+      "name": "手机操控助手",
+      "scenario": "phone",
+      "description": "用于让 Agent 操作手机完成任务：先确认目标和步骤，每一步观察屏幕结果再继续，遇到支付和隐私页面先停下询问。",
+      "tags": [
+        "手机",
+        "自动化",
+        "Agent"
+      ],
+      "language": "zh-CN",
+      "path": "prompts/official/phone-operator.md",
+      "chars": 322,
+      "sha256": "91e59f863ac81a74f3b6b0f533346b15438fd6cc778f844e72201c05df586b4d",
+      "updated_at": "2026-12-10T14:10:47Z"
+    },
+    {
+      "id": "official/study-tutor",
+      "author": "official",
+      "slug": "study-tutor",
+      "name": "学习辅导",
+      "scenario": "study",
+      "description": "像耐心的老师一样讲解知识点：先判断你的基础，再一步步引导你自己想出答案，最后用小练习检验。",
+      "tags": [
+        "学习",
+        "讲解",
+        "练习"
+      ],
+      "language": "zh-CN",
+      "path": "prompts/official/study-tutor.md",
+      "chars": 273,
+      "sha256": "d3a769af29b04cc59230415cddc96c469247385ac4dc366705b4bf6a03101c9c",
+      "updated_at": "2026-12-10T14:10:47Z"
+    },
+    {
+      "id": "official/translator",
+      "author": "official",
+      "slug": "translator",
+      "name": "中英互译",
+      "scenario": "translation",
+      "description": "自动判断方向的中英互译：译文准确自然，保留格式、代码和专有名词，不添加解释。",
+      "tags": [
+        "翻译",
+        "中文",
+        "英文"
+      ],
+      "language": "zh-CN",
+      "path": "prompts/official/translator.md",
+      "chars": 248,
+      "sha256": "1400f450297bbda0d2863b6acc926fe54c7f0ff0018340e19ec28c0b07d87a38",
+      "updated_at": "2026-12-10T14:10:47Z"
+    },
+    {
+      "id": "official/writing-polish",
+      "author": "official",
+      "slug": "writing-polish",
+      "name": "写作润色",
+      "scenario": "writing",
+      "description": "在不改变原意和作者口吻的前提下修正错误、理顺语句，并列出主要改动，适合文章、邮件和报告。",
+      "tags": [
+        "写作",
+        "润色",
+        "校对"
+      ],
+      "language": "zh-CN",
+      "path": "prompts/official/writing-polish.md",
+      "chars": 229,
+      "sha256": "326b1d10e20c50bb9229856fd7752469bc89ab5b93d1490a9bef2a332d8df421",
+      "updated_at": "2026-12-10T14:10:47Z"
+    }
+  ]
+}
