@@ -1,0 +1,31 @@
+# 自动审核：在主分支上下文里运行，只检出主分支，合并请求的改动通过 API 当数据读取，从不执行。
+# 作者只修改或删除自己已收录的提示词：校验通过后自动合并（自主维护）。
+# 新增提示词：标记 needs-review，等维护者审核合并。校验不通过：标记 needs-changes 并回复原因。
+name: review
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Review pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/prompts.py review

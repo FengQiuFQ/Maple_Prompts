@@ -1,0 +1,22 @@
+# 合并请求的格式校验。这里运行的是合并请求里的代码，只拿到只读令牌，结果只用于提示投稿人；
+# 是否合并由 review.yml 用主分支上的脚本决定。任务名 validate 是 Maple Code 读取校验结果时用的检查名。
+name: validate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate prompts
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 scripts/prompts.py check --author "$PR_AUTHOR" --base "$BASE_SHA"

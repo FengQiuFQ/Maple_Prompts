@@ -1,0 +1,40 @@
+# 主分支上的提示词变化后重新生成 index.json。用 GITHUB_TOKEN 合并的请求不会触发 push 事件，
+# 所以自动审核与 Issue 收录在合并后会用 workflow_dispatch 调用这里。
+name: build-index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "prompts/**"
+      - "scripts/prompts.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-index
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Build index
+        run: python3 scripts/prompts.py build --commit "$(git rev-parse HEAD)"
+      - name: Commit index
+        run: |
+          if git diff --quiet -- index.json; then
+            echo "index.json 没有变化"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git commit -m "index: 重新生成"
+          git push origin HEAD:main

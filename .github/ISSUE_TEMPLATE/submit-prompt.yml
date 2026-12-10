@@ -1,0 +1,59 @@
+name: 投稿提示词
+description: 不用 Git 也能投稿。维护者审核通过后会自动收录到提示词库，并出现在 Maple Code 里。
+title: "[投稿] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        在 Maple Code 里连接 GitHub 账号可以直接投稿并跟踪审核状态。这里是网页投稿入口。
+        收录后的文件是 `prompts/<你的登录名>/issue-<编号>.md`，以后可以直接提合并请求修改它，校验通过会自动合并。
+  - type: input
+    id: name
+    attributes:
+      label: 名称
+      description: 不超过 40 个字
+    validations:
+      required: true
+  - type: dropdown
+    id: scenario
+    attributes:
+      label: 场景
+      options:
+        - general 通用
+        - coding 编程开发
+        - writing 写作
+        - translation 翻译
+        - study 学习
+        - phone 手机操控
+        - productivity 办公效率
+        - roleplay 角色扮演
+        - other 其他
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 说明
+      description: 这条提示词做什么、适合什么时候用，不超过 200 个字
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: 标签
+      description: 用逗号分隔，最多 5 个，每个不超过 16 个字
+  - type: checkboxes
+    id: license
+    attributes:
+      label: 许可
+      options:
+        - label: 我同意这条提示词以 CC0 1.0 协议公开
+          required: true
+  - type: textarea
+    id: content
+    attributes:
+      label: 提示词正文
+      description: 完整的提示词，不超过 12000 个字，可以使用 Markdown
+    validations:
+      required: true

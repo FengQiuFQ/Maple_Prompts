@@ -1,0 +1,29 @@
+# 维护者给投稿 Issue 打上 accepted 标签后，把表单写成 prompts/<作者>/issue-<编号>.md 并提交，
+# 然后关闭 Issue、更新索引。Issue 正文只由脚本当数据解析，不拼进命令行。
+name: accept-issue
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: accept-issue
+  cancel-in-progress: false
+
+jobs:
+  accept:
+    if: github.event.label.name == 'accepted'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Write prompt from issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/prompts.py accept-issue
