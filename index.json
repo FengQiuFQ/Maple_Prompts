@@ -1,7 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T14:10:48+00:00",
-  "commit": "dc0fb8abdd37696a564f8938929895cde18ff3d7",
+  "kind": "prompts",
+  "generated_at": "2026-12-10T14:23:10+00:00",
+  "commit": "e904c07fe12bd07a772c8a88b6de2d85a7843248",
   "repository": "FengQiuFQ/Maple_Prompts",
   "scenarios": [
     "general",
@@ -15,7 +16,7 @@
     "other"
   ],
   "count": 10,
-  "prompts": [
+  "items": [
     {
       "id": "official/android-dev",
       "author": "official",

@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths:
       - "prompts/**"
-      - "scripts/prompts.py"
+      - "scripts/library.py"
   workflow_dispatch:
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
           ref: main
           fetch-depth: 0
       - name: Build index
-        run: python3 scripts/prompts.py build --commit "$(git rev-parse HEAD)"
+        run: python3 scripts/library.py build --commit "$(git rev-parse HEAD)"
       - name: Commit index
         run: |
           if git diff --quiet -- index.json; then
