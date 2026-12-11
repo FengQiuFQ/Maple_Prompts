@@ -33,6 +33,8 @@ scripts/library.py     校验、生成索引和自动审核用的脚本（与 Ma
 
 文件格式、场景和长度限制见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
+维护者可在 `prompts/anonymous/` 收录匿名条目，应用内作者显示为“匿名”。`library.json` 的 `pinned` 列表按条目 ID 指定置顶顺序，其余条目保持原有排序。
+
 ## 索引格式
 
 `index.json` 由 `build-index` 工作流在主分支变化后生成：

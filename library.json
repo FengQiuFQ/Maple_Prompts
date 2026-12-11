@@ -1,5 +1,6 @@
 {
   "kind": "prompts",
   "owner_updates": "auto",
-  "issue_submissions": true
+  "issue_submissions": true,
+  "pinned": ["anonymous/ctf-reverse-capture-the-flag"]
 }

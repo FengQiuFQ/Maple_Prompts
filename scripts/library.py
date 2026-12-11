@@ -108,6 +108,7 @@ def load_config() -> dict:
         "kind": kind,
         "owner_updates": config.get("owner_updates", "auto" if kind == "prompts" else "review"),
         "issue_submissions": bool(config.get("issue_submissions", kind == "prompts")),
+        "pinned": config.get("pinned", []),
     }
 
 
@@ -347,7 +348,7 @@ def build_entry(author: str, slug: str, files: list[FileRef]) -> dict:
         body = prompt.pop("body")
         return {
             "id": f"{author}/{slug}",
-            "author": author,
+            "author": "匿名" if author == "anonymous" else author,
             "slug": slug,
             **prompt,
             "path": item_path(author, slug),
@@ -504,8 +505,12 @@ def command_build(args: argparse.Namespace) -> int:
         entry = with_file_hashes(entry, files)
         entry["updated_at"] = last_updated(entry["path"])
         entries.append(entry)
-    # 官方条目在前，其余按更新时间从新到旧。
-    entries.sort(key=lambda e: (e["author"] != OFFICIAL_AUTHOR, _neg_time(e["updated_at"]), e["id"]))
+    # 置顶条目按配置顺序排列，其余保留官方优先、更新时间倒序。
+    pinned = {item_id: position for position, item_id in enumerate(CONFIG["pinned"])}
+    for entry in entries:
+        if entry["id"] in pinned:
+            entry["pinned"] = True
+    entries.sort(key=lambda e: (pinned.get(e["id"], len(pinned)), e["author"] != OFFICIAL_AUTHOR, _neg_time(e["updated_at"]), e["id"]))
 
     output = ROOT / args.output
     if output.is_file():
