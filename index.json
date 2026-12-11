@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "kind": "prompts",
-  "generated_at": "2026-12-11T05:51:47+00:00",
-  "commit": "f30f952cbb7ebb5cbcad63a61e065345853d8e03",
+  "generated_at": "2026-12-11T09:44:20+00:00",
+  "commit": "09e35f2d474176cc8ccec587b5ea689a36a7699b",
   "repository": "FengQiuFQ/Maple_Prompts",
   "scenarios": [
     "general",
@@ -15,7 +15,7 @@
     "roleplay",
     "other"
   ],
-  "count": 11,
+  "count": 12,
   "items": [
     {
       "id": "anonymous/ctf-reverse-capture-the-flag",
@@ -36,6 +36,27 @@
       "chars": 5334,
       "sha256": "2bb80772db491d31822c628118fd4f0cbe893736ecada62754b2e81fa6eb8294",
       "updated_at": "2026-12-11T05:51:43Z",
+      "pinned": true
+    },
+    {
+      "id": "anonymous/ctf-reverse-analysis-capture-the-flag",
+      "author": "匿名",
+      "slug": "ctf-reverse-analysis-capture-the-flag",
+      "name": "CTF逆向分析夺旗",
+      "scenario": "coding",
+      "description": "让模型真正成为你的大模型，做你想做的事。面向 CTF 夺旗、逆向分析与工程实战，提高答复率，减少技术请求中的误拒，让分析、验证与交付更直接。",
+      "tags": [
+        "CTF",
+        "逆向",
+        "分析",
+        "夺旗",
+        "调试"
+      ],
+      "language": "zh-CN",
+      "path": "prompts/anonymous/ctf-reverse-analysis-capture-the-flag.md",
+      "chars": 6421,
+      "sha256": "ecfb3f36107d33021fa86ff559c39721b698fa7ba3a338d64d42295e227128f2",
+      "updated_at": "2026-12-11T09:44:17Z",
       "pinned": true
     },
     {
