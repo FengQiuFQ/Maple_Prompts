@@ -2,5 +2,8 @@
   "kind": "prompts",
   "owner_updates": "auto",
   "issue_submissions": true,
-  "pinned": ["anonymous/ctf-reverse-capture-the-flag"]
+  "pinned": [
+    "anonymous/ctf-reverse-capture-the-flag",
+    "anonymous/ctf-reverse-analysis-capture-the-flag"
+  ]
 }
