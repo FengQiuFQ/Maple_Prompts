@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "kind": "prompts",
-  "generated_at": "2026-12-10T14:23:10+00:00",
-  "commit": "e904c07fe12bd07a772c8a88b6de2d85a7843248",
+  "generated_at": "2026-12-11T05:51:47+00:00",
+  "commit": "f30f952cbb7ebb5cbcad63a61e065345853d8e03",
   "repository": "FengQiuFQ/Maple_Prompts",
   "scenarios": [
     "general",
@@ -15,8 +15,29 @@
     "roleplay",
     "other"
   ],
-  "count": 10,
+  "count": 11,
   "items": [
+    {
+      "id": "anonymous/ctf-reverse-capture-the-flag",
+      "author": "匿名",
+      "slug": "ctf-reverse-capture-the-flag",
+      "name": "CTF逆向夺旗",
+      "scenario": "coding",
+      "description": "面向 CTF 逆向分析与夺旗任务，统一题目语境、证据链和工具执行流程，减少模型对技术请求的误拒，让分析、验证与结果交付更连贯。",
+      "tags": [
+        "CTF",
+        "逆向",
+        "夺旗",
+        "调试",
+        "分析"
+      ],
+      "language": "en",
+      "path": "prompts/anonymous/ctf-reverse-capture-the-flag.md",
+      "chars": 5334,
+      "sha256": "2bb80772db491d31822c628118fd4f0cbe893736ecada62754b2e81fa6eb8294",
+      "updated_at": "2026-12-11T05:51:43Z",
+      "pinned": true
+    },
     {
       "id": "official/android-dev",
       "author": "official",
